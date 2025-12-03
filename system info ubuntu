@@ -1,0 +1,13 @@
+  GNU nano 7.2                                                                                                  system-info.sh                                                                                                           
+#!/bin/bash
+echo -e "------------------------------- System Information -------------------------------"
+
+echo -e "Hostname: \t\t$(hostname)"
+
+echo -e "Uptime: \t\t$(uptime -p)"
+echo -e "Operating System: \t$(hostnamectl | grep 'Operating System' | cut -d ' ' -f5-)"
+
+echo -e "Kernel Version: \t$(uname -r)"
+echo -e "Processor Name: \t$(awk -F': ' '/^model name/ {print $2}' /proc/cpuinfo | uniq)"
+echo -e "Memory Usage: \t\t$(free | awk '/Mem/{printf("%.2f%%", $3/$2*100)}')"
+echo -e "System Main IP: \t$(hostname -I)"
